@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beat The Burnout — Evidence-Based Burnout Coaching for Physicians</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1b22;
+  --ink-2:#14262f;
+  --paper:#f6f4ee;
+  --paper-2:#efece3;
+  --teal:#1c6e63;
+  --teal-deep:#12463f;
+  --amber:#dfa14f;
+  --amber-soft:#f0d9b6;
+  --slate:#54707c;
+  --line:rgba(13,27,34,.14);
+  --line-light:rgba(246,244,238,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Figtree',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--amber-soft);color:var(--ink)}
+h1,h2,h3,.serif{font-family:'Newsreader',serif;font-weight:400;line-height:1.12}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,244,238,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.02rem;letter-spacing:-.01em}
+.brand svg{display:block}
+.nav-links{display:flex;gap:28px;align-items:center;list-style:none}
+.nav-links a{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--ink);opacity:.75;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:600;font-size:.9rem;
+  padding:11px 22px;border-radius:100px;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-solid{background:var(--teal);color:#fff}
+.btn-solid:hover{background:var(--teal-deep);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-amber{background:var(--amber);color:var(--ink)}
+.btn-amber:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media(max-width:820px){.nav-links li:not(:last-child){display:none}}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.hero-inner{padding:96px 0 0;position:relative;z-index:2}
+.hero .mono{color:var(--amber);margin-bottom:22px;display:block}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.6rem);
+  letter-spacing:-.015em;max-width:15ch;
+}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero p.lede{
+  margin-top:26px;max-width:52ch;font-size:1.08rem;color:rgba(246,244,238,.72);
+}
+.hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn-ghost{border-color:var(--line-light);color:var(--paper)}
+.hero .btn-ghost:hover{border-color:var(--paper)}
+.eeg-strip{position:relative;margin-top:72px;padding-bottom:56px}
+.eeg-labels{
+  display:flex;justify-content:space-between;margin-bottom:14px;
+  color:rgba(246,244,238,.45);
+}
+.eeg-labels .right{color:var(--amber)}
+.eeg-strip svg{width:100%;height:120px;display:block}
+.eeg-path{
+  fill:none;stroke:url(#eegGrad);stroke-width:2;stroke-linecap:round;
+  stroke-dasharray:4000;stroke-dashoffset:4000;
+  animation:draw 3.2s ease-out .3s forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){
+  .eeg-path{animation:none;stroke-dashoffset:0}
+  .btn:hover{transform:none}
+  html{scroll-behavior:auto}
+}
+.hero-grid-lines{
+  position:absolute;inset:0;z-index:1;opacity:.05;pointer-events:none;
+  background-image:linear-gradient(rgba(246,244,238,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(246,244,238,.6) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+
+/* ---------- Section scaffolding ---------- */
+section{padding:96px 0}
+.eyebrow{color:var(--teal);display:block;margin-bottom:16px}
+.section-head{max-width:640px}
+.section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:-.01em}
+.section-head p{margin-top:16px;color:var(--slate)}
+
+/* ---------- Guide ---------- */
+.guide{border-bottom:1px solid var(--line)}
+.guide-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
+.guide-card{
+  background:var(--ink);color:var(--paper);border-radius:18px;padding:44px 40px;
+  position:relative;overflow:hidden;
+}
+.guide-card::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+  border-radius:50%;background:radial-gradient(circle,rgba(223,161,79,.28),transparent 70%);
+}
+.guide-card .mono{color:var(--amber);margin-bottom:18px;display:block}
+.guide-card h3{font-size:1.9rem}
+.guide-card .cred{margin-top:10px;color:rgba(246,244,238,.65);font-size:.95rem}
+.guide-card ul{list-style:none;margin-top:26px;display:grid;gap:12px}
+.guide-card li{display:flex;gap:12px;font-size:.92rem;color:rgba(246,244,238,.8)}
+.guide-card li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--amber);margin-top:9px}
+.guide-copy h2{font-size:clamp(1.9rem,3.4vw,2.5rem);letter-spacing:-.01em}
+.guide-copy p{margin-top:20px;color:var(--slate);font-size:1.04rem}
+.guide-copy .quote{
+  margin-top:28px;padding-left:22px;border-left:3px solid var(--amber);
+  font-family:'Newsreader',serif;font-style:italic;font-size:1.25rem;color:var(--ink);
+}
+@media(max-width:880px){.guide-grid{grid-template-columns:1fr}}
+
+/* ---------- Path (4 steps) ---------- */
+.path{background:var(--paper-2)}
+.steps{margin-top:64px;display:grid;gap:0;border-top:1px solid var(--line)}
+.step{
+  display:grid;grid-template-columns:120px 1fr 300px;gap:40px;
+  padding:44px 0;border-bottom:1px solid var(--line);align-items:start;
+}
+.step-num{
+  font-family:'Newsreader',serif;font-size:3.4rem;line-height:1;color:var(--teal);
+  font-weight:300;
+}
+.step h3{font-size:1.5rem;margin-bottom:10px}
+.step p{color:var(--slate);max-width:52ch}
+.step-action{justify-self:end;align-self:center}
+.step-action a{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  font-weight:600;font-size:.92rem;color:var(--teal);
+  border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s;
+}
+.step-action a:hover{border-color:var(--teal)}
+.step-action .arrow{transition:transform .2s}
+.step-action a:hover .arrow{transform:translateX(3px)}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{
+  font-size:.8rem;font-weight:500;padding:6px 13px;border-radius:100px;
+  border:1px solid var(--line);background:var(--paper);text-decoration:none;
+  transition:background .18s,border-color .18s;
+}
+.tag:hover{background:#fff;border-color:var(--teal);color:var(--teal)}
+@media(max-width:880px){
+  .step{grid-template-columns:64px 1fr;gap:20px}
+  .step-num{font-size:2.4rem}
+  .step-action{grid-column:2;justify-self:start;margin-top:14px}
+}
+
+/* ---------- Tools ---------- */
+.tools-grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tool{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px 30px;
+  display:flex;flex-direction:column;gap:14px;text-decoration:none;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.tool:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(13,27,34,.09);border-color:rgba(28,110,99,.4)}
+.tool .mono{color:var(--teal)}
+.tool h3{font-size:1.35rem}
+.tool p{color:var(--slate);font-size:.94rem;flex:1}
+.tool .go{font-weight:600;font-size:.9rem;color:var(--teal)}
+@media(max-width:880px){.tools-grid{grid-template-columns:1fr}}
+
+/* ---------- Mission ---------- */
+.mission{background:var(--ink);color:var(--paper)}
+.mission .eyebrow{color:var(--amber)}
+.mission h2{font-size:clamp(1.9rem,3.6vw,2.7rem);max-width:22ch;letter-spacing:-.01em}
+.mission-grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.mission-item h3{font-size:1.2rem;margin-bottom:12px;color:var(--amber-soft)}
+.mission-item p{color:rgba(246,244,238,.66);font-size:.95rem}
+.mission-item .mono{color:var(--amber);display:block;margin-bottom:14px}
+@media(max-width:880px){.mission-grid{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+.contact{padding-bottom:72px}
+.contact-card{
+  background:var(--teal-deep);color:var(--paper);border-radius:22px;
+  padding:72px 64px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:80px;opacity:.16;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cpath d='M0 40 Q 15 10 30 40 T 60 40 T 90 40 T 120 40 T 150 40 T 180 40 T 210 40 T 240 40' fill='none' stroke='%23f6f4ee' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;
+}
+.contact-card h2{font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.01em}
+.contact-card p{margin-top:16px;color:rgba(246,244,238,.72);max-width:44ch}
+.contact-side{display:grid;gap:14px;justify-items:start}
+.contact-side .mono{color:var(--amber)}
+.contact-side a.email{
+  font-family:'Newsreader',serif;font-size:1.25rem;text-decoration:none;
+  border-bottom:1px solid rgba(246,244,238,.35);padding-bottom:3px;transition:border-color .2s;
+}
+.contact-side a.email:hover{border-color:var(--amber)}
+@media(max-width:880px){.contact-card{grid-template-columns:1fr;padding:48px 32px}}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:.82rem;color:var(--slate)}
+.foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot-links{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+.foot-links a{text-decoration:none;opacity:.85}
+.foot-links a:hover{opacity:1;color:var(--ink)}
+.disclaimer{margin-top:22px;max-width:78ch}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Beat The Burnout home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="12" fill="none" stroke="#1c6e63" stroke-width="2"/>
+        <path d="M4 13 L8 13 L10 7 L13 19 L15 10 L17 13 L22 13" fill="none" stroke="#dfa14f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Beat The Burnout
+    </a>
+    <ul class="nav-links">
+      <li><a href="#path">Start Here</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#guide">About</a></li>
+      <li><a href="#mission">Coaching</a></li>
+      <li><a class="btn btn-solid" href="#contact">Free consultation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="mono">Evidence-based burnout coaching for physicians &amp; professionals</span>
+    <h1>Learn to <em>thrive</em>,<br>not just survive.</h1>
+    <p class="lede">Exhausted, overwhelmed, or disconnected from work you once loved? Burnout is common among high-achieving professionals, and recovery is possible. Start with the science, then build a plan that lasts.</p>
+    <div class="hero-cta">
+      <a class="btn btn-amber" href="#path">Start your path</a>
+      <a class="btn btn-ghost" href="#contact">Schedule a free consultation</a>
+    </div>
+    <div class="eeg-strip" aria-hidden="true">
+      <div class="eeg-labels mono">
+        <span>Burnout · high-frequency stress</span>
+        <span class="right">Recovery · calm, restorative rhythm</span>
+      </div>
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="eegGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8fa6b0"/>
+            <stop offset="55%" stop-color="#1c6e63"/>
+            <stop offset="100%" stop-color="#dfa14f"/>
+          </linearGradient>
+        </defs>
+        <path class="eeg-path" d="M0,60 L14,58 L22,20 L30,95 L38,32 L46,88 L54,25 L62,92 L70,40 L78,84 L86,22 L94,96 L102,35 L110,80 L118,28 L126,90 L134,45 L142,78 L150,30 L158,88 L166,42 L174,76 L182,34 L190,84 L198,48 L206,72 L214,38 L222,80 L230,50 L238,70 L246,42 L254,76 L262,52 L270,68 L278,46 L286,72 L294,54 L302,66 L312,50 L322,70 L332,54 L342,66 L352,50 L362,68 L372,54 L382,64 L394,52 L406,66 L418,54 L430,64 L444,52 L458,66 L472,54 L486,64 L502,52 L518,66 L534,54 L550,64 L568,52 L586,66 L604,54 L622,64 Q640,50 660,60 Q680,74 700,60 Q720,44 740,60 Q760,76 780,60 Q800,42 824,60 Q848,80 872,60 Q896,40 920,60 Q944,82 968,60 Q992,38 1016,60 Q1040,84 1064,60 Q1088,36 1112,60 Q1136,84 1160,60 Q1184,40 1200,60"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="guide" id="guide">
+  <div class="wrap guide-grid">
+    <div class="guide-card reveal">
+      <span class="mono">Your guide</span>
+      <h3>Dr. Vishal Mandge</h3>
+      <p class="cred">Board-Certified Neurologist · Clinical Neurophysiologist · Wellness Coach</p>
+      <ul>
+        <li>Studies the brain circuits and physiology behind chronic stress</li>
+        <li>Recovered from burnout while juggling clinical, academic, administrative, and family demands</li>
+        <li>Coaches physicians and high-achieving professionals toward sustainable careers</li>
+      </ul>
+    </div>
+    <div class="guide-copy reveal">
+      <span class="eyebrow mono">Why a neurologist</span>
+      <h2>Burnout is not a character flaw. It has a biology.</h2>
+      <p>Dr. Mandge experienced burnout firsthand while carrying a full clinical, academic, administrative, and family load. That experience turned into a mission: understand the science of burnout at the level of the nervous system, then use it to help others rebuild careers and lives worth keeping.</p>
+      <p class="quote">"Recovery starts when you understand what is happening in your brain and body."</p>
+    </div>
+  </div>
+</section>
+
+<section class="path" id="path">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow mono">Start here</span>
+      <h2>Your path from burnout to wellness, in four steps</h2>
+      <p>Each step builds on the last: measure where you stand, see what it costs you, learn the mechanisms, then design a plan you keep.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Assess your risk</h3>
+          <p>Identify the factors pushing you toward burnout and see where you stand today with a short, research-informed assessment.</p>
+        </div>
+        <div class="step-action"><a href="https://www.burnouttowellness.com/burnout-risk-calculator">Burnout Risk Calculator <span class="arrow">→</span></a></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Understand the impact</h3>
+          <p>Burnout drains more than energy. It erodes relationships, performance, career satisfaction, and long-term earnings. Put a number on it.</p>
+        </div>
+        <div class="step-action"><a href="https://www.burnouttowellness.com/burnout-cost-calculator">Burnout Cost Calculator <span class="arrow">→</span></a></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Learn the science</h3>
+          <p>Knowing what chronic stress does to your brain and body is often the first real step toward recovery. Explore the evidence.</p>
+          <div class="tag-row">
+            <a class="tag" href="https://www.burnouttowellness.com/neuroanatomy-and-neurophysiology-of-burnout">Neurobiology of burnout</a>
+            <a class="tag" href="https://www.burnouttowellness.com/sleep">Sleep &amp; recovery</a>
+            <a class="tag" href="https://www.burnouttowellness.com/exercise">Exercise &amp; resilience</a>
+            <a class="tag" href="https://www.burnouttowellness.com/diet">Nutrition &amp; mental performance</a>
+            <a class="tag" href="https://www.burnouttowellness.com/screen-time">Screen time &amp; stress</a>
+          </div>
+        </div>
+        <div class="step-action"><a href="https://www.burnouttowellness.com/research-studies">Research studies <span class="arrow">→</span></a></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Create your recovery plan</h3>
+          <p>Recovery is not working harder. It is making sustainable changes aligned with your values, goals, and well-being. If you want a guide, book a complimentary consultation to see whether coaching fits.</p>
+        </div>
+        <div class="step-action"><a href="#contact">Schedule a free consultation <span class="arrow">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow mono">Interactive tools</span>
+      <h2>Measure it before you manage it</h2>
+      <p>Three tools that turn a vague feeling of "I'm running on empty" into concrete numbers you act on.</p>
+    </div>
+    <div class="tools-grid">
+      <a class="tool reveal" href="https://www.burnouttowellness.com/burnout-risk-calculator">
+        <span class="mono">Assessment</span>
+        <h3>Burnout Risk Calculator</h3>
+        <p>Gauge your current risk level and surface the specific drivers behind it.</p>
+        <span class="go">Take the assessment →</span>
+      </a>
+      <a class="tool reveal" href="https://www.burnouttowellness.com/burnout-cost-calculator">
+        <span class="mono">Financial impact</span>
+        <h3>Burnout Cost Calculator</h3>
+        <p>Estimate what burnout costs your career and finances if nothing changes.</p>
+        <span class="go">Run the numbers →</span>
+      </a>
+      <a class="tool reveal" href="https://www.burnouttowellness.com/css">
+        <span class="mono">Planning</span>
+        <h3>Career Sustainability Simulator</h3>
+        <p>Model how changes to your workload and habits shape the years ahead.</p>
+        <span class="go">Simulate your career →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="wrap">
+    <span class="eyebrow mono">Our mission</span>
+    <h2 class="reveal">Break the cycle of burnout in healthcare, so a meaningful career stops feeling like a countdown to early retirement.</h2>
+    <div class="mission-grid">
+      <div class="mission-item reveal">
+        <span class="mono">01 · Curated science</span>
+        <h3>Evidence, gathered for you</h3>
+        <p>A carefully assembled library of research-backed resources, so you spend your limited time and energy recovering, not digging through studies.</p>
+      </div>
+      <div class="mission-item reveal">
+        <span class="mono">02 · Personal coaching</span>
+        <h3>A guide when self-help stalls</h3>
+        <p>One-on-one coaching for people who have tried to manage burnout alone without lasting results, or who simply want an experienced partner on the path. Services are FSA/HSA-eligible.</p>
+      </div>
+      <div class="mission-item reveal">
+        <span class="mono">03 · Individual fit</span>
+        <h3>Built around your circumstances</h3>
+        <p>Deep expertise and genuine compassion, applied to your specific situation and goals rather than a one-size-fits-all program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <h2>Start the journey from burnout to wellness</h2>
+        <p>Interested in working together? Send a short note about your situation and you will hear back shortly. The first consultation is free.</p>
+      </div>
+      <div class="contact-side">
+        <span class="mono">Email</span>
+        <a class="email" href="mailto:beatburnout2026@gmail.com">beatburnout2026@gmail.com</a>
+        <span class="mono" style="margin-top:10px">Connect</span>
+        <a class="email" href="http://www.linkedin.com/in/beat-the-burnout-llc-27992a416">LinkedIn</a>
+        <a class="btn btn-amber" style="margin-top:18px" href="https://www.burnouttowellness.com/contact">Schedule a free consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <span>© 2026 Beat Burnout LLC. All rights reserved.</span>
+      <ul class="foot-links">
+        <li><a href="https://www.burnouttowellness.com/faq">FAQ</a></li>
+        <li><a href="https://www.burnouttowellness.com/careers">Careers</a></li>
+        <li><a href="https://www.burnouttowellness.com/copywrite-notice">Copyright Notice</a></li>
+        <li><a href="https://www.burnouttowellness.com/terms-of-use">Terms of Use</a></li>
+        <li><a href="https://www.burnouttowellness.com/privacy-policy">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">The information on this site is educational and is not medical advice. Using this site means you accept the Copyright Notice, Terms of Use, and Privacy Policy.</p>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
